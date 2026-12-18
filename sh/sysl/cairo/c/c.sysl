@@ -255,7 +255,7 @@ extern "cairo_set_miter_limit" set_miter_limit(cr: *Cairo, limit: real)
 extern "cairo_get_miter_limit" get_miter_limit(cr: *Cairo) -> real
 
 // The dash pattern is an array of doubles the caller owns; cairo copies it.
-extern "cairo_set_dash" set_dash(cr: *Cairo, dashes: *real, num_dashes: int, offset: real)
+extern "cairo_set_dash" set_dash(cr: *Cairo, dashes: *const real, num_dashes: int, offset: real)
 extern "cairo_get_dash_count" get_dash_count(cr: *Cairo) -> int
 extern "cairo_get_dash" get_dash(cr: *Cairo, dashes: *real, offset: *real)
 
@@ -264,8 +264,8 @@ extern "cairo_get_dash" get_dash(cr: *Cairo, dashes: *real, offset: *real)
 extern "cairo_translate" translate(cr: *Cairo, tx: real, ty: real)
 extern "cairo_scale" scale(cr: *Cairo, sx: real, sy: real)
 extern "cairo_rotate" rotate(cr: *Cairo, angle: real)
-extern "cairo_transform" transform(cr: *Cairo, matrix: *real)
-extern "cairo_set_matrix" set_matrix(cr: *Cairo, matrix: *real)
+extern "cairo_transform" transform(cr: *Cairo, matrix: *const real)
+extern "cairo_set_matrix" set_matrix(cr: *Cairo, matrix: *const real)
 extern "cairo_get_matrix" get_matrix(cr: *Cairo, matrix: *real)
 extern "cairo_identity_matrix" identity_matrix(cr: *Cairo)
 extern "cairo_user_to_device" user_to_device(cr: *Cairo, x: *real, y: *real)
@@ -325,26 +325,26 @@ extern "cairo_copy_page" copy_page(cr: *Cairo)
 // shaping: it is enough for a label and not enough for Arabic. `show_glyphs` is the layer beneath,
 // where a shaping engine has already decided which glyph goes where.
 
-extern "cairo_select_font_face" select_font_face(cr: *Cairo, family: *u8, slant: int, weight: int)
+extern "cairo_select_font_face" select_font_face(cr: *Cairo, family: *const u8, slant: int, weight: int)
 extern "cairo_set_font_size" set_font_size(cr: *Cairo, size: real)
-extern "cairo_set_font_matrix" set_font_matrix(cr: *Cairo, matrix: *real)
+extern "cairo_set_font_matrix" set_font_matrix(cr: *Cairo, matrix: *const real)
 extern "cairo_get_font_matrix" get_font_matrix(cr: *Cairo, matrix: *real)
-extern "cairo_set_font_options" set_font_options(cr: *Cairo, options: *FontOptions)
+extern "cairo_set_font_options" set_font_options(cr: *Cairo, options: *const FontOptions)
 extern "cairo_get_font_options" get_font_options(cr: *Cairo, options: *FontOptions)
 extern "cairo_set_font_face" set_font_face(cr: *Cairo, font_face: *FontFace)
 extern "cairo_get_font_face" get_font_face(cr: *Cairo) -> *FontFace
-extern "cairo_set_scaled_font" set_scaled_font(cr: *Cairo, scaled_font: *ScaledFont)
+extern "cairo_set_scaled_font" set_scaled_font(cr: *Cairo, scaled_font: *const ScaledFont)
 extern "cairo_get_scaled_font" get_scaled_font(cr: *Cairo) -> *ScaledFont
-extern "cairo_show_text" show_text(cr: *Cairo, utf8: *u8)
-extern "cairo_text_path" text_path(cr: *Cairo, utf8: *u8)
-extern "cairo_text_extents" text_extents(cr: *Cairo, utf8: *u8, extents: *real)
+extern "cairo_show_text" show_text(cr: *Cairo, utf8: *const u8)
+extern "cairo_text_path" text_path(cr: *Cairo, utf8: *const u8)
+extern "cairo_text_extents" text_extents(cr: *Cairo, utf8: *const u8, extents: *real)
 extern "cairo_font_extents" font_extents(cr: *Cairo, extents: *real)
 
 // A glyph is `{ unsigned long index; double x; double y; }` — not homogeneous, so it is passed as a
 // pointer to the caller's own array of the matching sysl struct rather than as a `*real`.
-extern "cairo_show_glyphs" show_glyphs(cr: *Cairo, glyphs: *u8, num_glyphs: int)
-extern "cairo_glyph_path" glyph_path(cr: *Cairo, glyphs: *u8, num_glyphs: int)
-extern "cairo_glyph_extents" glyph_extents(cr: *Cairo, glyphs: *u8, num_glyphs: int, extents: *real)
+extern "cairo_show_glyphs" show_glyphs(cr: *Cairo, glyphs: *const u8, num_glyphs: int)
+extern "cairo_glyph_path" glyph_path(cr: *Cairo, glyphs: *const u8, num_glyphs: int)
+extern "cairo_glyph_extents" glyph_extents(cr: *Cairo, glyphs: *const u8, num_glyphs: int, extents: *real)
 
 // ### Font faces, scaled fonts and font options
 
@@ -354,29 +354,29 @@ extern "cairo_font_face_status" font_face_status(face: *FontFace) -> int
 extern "cairo_font_face_get_type" font_face_get_type(face: *FontFace) -> int
 extern "cairo_font_face_get_reference_count" font_face_get_reference_count(face: *FontFace) -> uint
 
-extern "cairo_scaled_font_create" scaled_font_create(face: *FontFace, font_matrix: *real, ctm: *real, options: *FontOptions) -> *ScaledFont
+extern "cairo_scaled_font_create" scaled_font_create(face: *FontFace, font_matrix: *const real, ctm: *const real, options: *const FontOptions) -> *ScaledFont
 extern "cairo_scaled_font_reference" scaled_font_reference(f: *ScaledFont) -> *ScaledFont
 extern "cairo_scaled_font_destroy" scaled_font_destroy(f: *ScaledFont)
 extern "cairo_scaled_font_status" scaled_font_status(f: *ScaledFont) -> int
 extern "cairo_scaled_font_extents" scaled_font_extents(f: *ScaledFont, extents: *real)
-extern "cairo_scaled_font_text_extents" scaled_font_text_extents(f: *ScaledFont, utf8: *u8, extents: *real)
+extern "cairo_scaled_font_text_extents" scaled_font_text_extents(f: *ScaledFont, utf8: *const u8, extents: *real)
 extern "cairo_scaled_font_get_font_face" scaled_font_get_font_face(f: *ScaledFont) -> *FontFace
 
 extern "cairo_font_options_create" font_options_create() -> *FontOptions
-extern "cairo_font_options_copy" font_options_copy(original: *FontOptions) -> *FontOptions
+extern "cairo_font_options_copy" font_options_copy(original: *const FontOptions) -> *FontOptions
 extern "cairo_font_options_destroy" font_options_destroy(options: *FontOptions)
 extern "cairo_font_options_status" font_options_status(options: *FontOptions) -> int
-extern "cairo_font_options_merge" font_options_merge(options: *FontOptions, other: *FontOptions)
-extern "cairo_font_options_equal" font_options_equal(options: *FontOptions, other: *FontOptions) -> bool
-extern "cairo_font_options_hash" font_options_hash(options: *FontOptions) -> u64
+extern "cairo_font_options_merge" font_options_merge(options: *FontOptions, other: *const FontOptions)
+extern "cairo_font_options_equal" font_options_equal(options: *const FontOptions, other: *const FontOptions) -> bool
+extern "cairo_font_options_hash" font_options_hash(options: *const FontOptions) -> u64
 extern "cairo_font_options_set_antialias" font_options_set_antialias(options: *FontOptions, antialias: int)
-extern "cairo_font_options_get_antialias" font_options_get_antialias(options: *FontOptions) -> int
+extern "cairo_font_options_get_antialias" font_options_get_antialias(options: *const FontOptions) -> int
 extern "cairo_font_options_set_subpixel_order" font_options_set_subpixel_order(options: *FontOptions, order: int)
-extern "cairo_font_options_get_subpixel_order" font_options_get_subpixel_order(options: *FontOptions) -> int
+extern "cairo_font_options_get_subpixel_order" font_options_get_subpixel_order(options: *const FontOptions) -> int
 extern "cairo_font_options_set_hint_style" font_options_set_hint_style(options: *FontOptions, hint_style: int)
-extern "cairo_font_options_get_hint_style" font_options_get_hint_style(options: *FontOptions) -> int
+extern "cairo_font_options_get_hint_style" font_options_get_hint_style(options: *const FontOptions) -> int
 extern "cairo_font_options_set_hint_metrics" font_options_set_hint_metrics(options: *FontOptions, hint_metrics: int)
-extern "cairo_font_options_get_hint_metrics" font_options_get_hint_metrics(options: *FontOptions) -> int
+extern "cairo_font_options_get_hint_metrics" font_options_get_hint_metrics(options: *const FontOptions) -> int
 
 // ## Surfaces — `cairo_surface_t`
 
@@ -417,8 +417,8 @@ extern "cairo_image_surface_get_stride" image_surface_get_stride(surface: *Surfa
 // `closure` pointer it passes straight back — which is how a PNG is encoded into memory rather than
 // onto disk.
 
-extern "cairo_surface_write_to_png" surface_write_to_png(surface: *Surface, filename: *u8) -> int
-extern "cairo_image_surface_create_from_png" image_surface_create_from_png(filename: *u8) -> *Surface
+extern "cairo_surface_write_to_png" surface_write_to_png(surface: *Surface, filename: *const u8) -> int
+extern "cairo_image_surface_create_from_png" image_surface_create_from_png(filename: *const u8) -> *Surface
 extern "cairo_surface_write_to_png_stream" surface_write_to_png_stream(surface: *Surface, write_func: *extern (*u8, *u8, uint) -> int, closure: *u8) -> int
 extern "cairo_image_surface_create_from_png_stream" image_surface_create_from_png_stream(read_func: *extern (*u8, *u8, uint) -> int, closure: *u8) -> *Surface
 
@@ -427,23 +427,23 @@ extern "cairo_image_surface_create_from_png_stream" image_surface_create_from_pn
 // PDF, SVG and PostScript are compiled into libcairo itself, so they need no second library on the
 // link line and are part of this package rather than a companion to it.
 
-extern "cairo_pdf_surface_create" pdf_surface_create(filename: *u8, width_in_points: real, height_in_points: real) -> *Surface
+extern "cairo_pdf_surface_create" pdf_surface_create(filename: *const u8, width_in_points: real, height_in_points: real) -> *Surface
 extern "cairo_pdf_surface_restrict_to_version" pdf_surface_restrict_to_version(surface: *Surface, version: int)
 extern "cairo_pdf_version_to_string" pdf_version_to_string(version: int) -> *u8
 extern "cairo_pdf_surface_set_size" pdf_surface_set_size(surface: *Surface, width_in_points: real, height_in_points: real)
-extern "cairo_pdf_surface_add_outline" pdf_surface_add_outline(surface: *Surface, parent_id: int, utf8: *u8, link_attribs: *u8, flags: int) -> int
-extern "cairo_pdf_surface_set_metadata" pdf_surface_set_metadata(surface: *Surface, metadata: int, utf8: *u8)
-extern "cairo_pdf_surface_set_custom_metadata" pdf_surface_set_custom_metadata(surface: *Surface, name: *u8, value: *u8)
-extern "cairo_pdf_surface_set_page_label" pdf_surface_set_page_label(surface: *Surface, utf8: *u8)
+extern "cairo_pdf_surface_add_outline" pdf_surface_add_outline(surface: *Surface, parent_id: int, utf8: *const u8, link_attribs: *const u8, flags: int) -> int
+extern "cairo_pdf_surface_set_metadata" pdf_surface_set_metadata(surface: *Surface, metadata: int, utf8: *const u8)
+extern "cairo_pdf_surface_set_custom_metadata" pdf_surface_set_custom_metadata(surface: *Surface, name: *const u8, value: *const u8)
+extern "cairo_pdf_surface_set_page_label" pdf_surface_set_page_label(surface: *Surface, utf8: *const u8)
 extern "cairo_pdf_surface_set_thumbnail_size" pdf_surface_set_thumbnail_size(surface: *Surface, width: int, height: int)
 
-extern "cairo_svg_surface_create" svg_surface_create(filename: *u8, width_in_points: real, height_in_points: real) -> *Surface
+extern "cairo_svg_surface_create" svg_surface_create(filename: *const u8, width_in_points: real, height_in_points: real) -> *Surface
 extern "cairo_svg_surface_restrict_to_version" svg_surface_restrict_to_version(surface: *Surface, version: int)
 extern "cairo_svg_version_to_string" svg_version_to_string(version: int) -> *u8
 
-extern "cairo_ps_surface_create" ps_surface_create(filename: *u8, width_in_points: real, height_in_points: real) -> *Surface
+extern "cairo_ps_surface_create" ps_surface_create(filename: *const u8, width_in_points: real, height_in_points: real) -> *Surface
 extern "cairo_ps_surface_set_size" ps_surface_set_size(surface: *Surface, width_in_points: real, height_in_points: real)
-extern "cairo_ps_surface_dsc_comment" ps_surface_dsc_comment(surface: *Surface, comment: *u8)
+extern "cairo_ps_surface_dsc_comment" ps_surface_dsc_comment(surface: *Surface, comment: *const u8)
 extern "cairo_ps_surface_set_eps" ps_surface_set_eps(surface: *Surface, eps: bool)
 
 // ### Recording surfaces
@@ -451,13 +451,13 @@ extern "cairo_ps_surface_set_eps" ps_surface_set_eps(surface: *Surface, eps: boo
 // A recording surface keeps the operations rather than pixels, so the same drawing is replayed into
 // a PNG at one resolution and into a PDF at another.
 
-extern "cairo_recording_surface_create" recording_surface_create(content: int, extents: *real) -> *Surface
+extern "cairo_recording_surface_create" recording_surface_create(content: int, extents: *const real) -> *Surface
 extern "cairo_recording_surface_ink_extents" recording_surface_ink_extents(surface: *Surface, x0: *real, y0: *real, width: *real, height: *real)
 
 // ### Tagged output — PDF logical structure, links and destinations
 
-extern "cairo_tag_begin" tag_begin(cr: *Cairo, tag_name: *u8, attributes: *u8)
-extern "cairo_tag_end" tag_end(cr: *Cairo, tag_name: *u8)
+extern "cairo_tag_begin" tag_begin(cr: *Cairo, tag_name: *const u8, attributes: *const u8)
+extern "cairo_tag_end" tag_end(cr: *Cairo, tag_name: *const u8)
 
 // ## Patterns — `cairo_pattern_t`
 
@@ -477,7 +477,7 @@ extern "cairo_pattern_set_extend" pattern_set_extend(pattern: *Pattern, extend: 
 extern "cairo_pattern_get_extend" pattern_get_extend(pattern: *Pattern) -> int
 extern "cairo_pattern_set_filter" pattern_set_filter(pattern: *Pattern, filter: int)
 extern "cairo_pattern_get_filter" pattern_get_filter(pattern: *Pattern) -> int
-extern "cairo_pattern_set_matrix" pattern_set_matrix(pattern: *Pattern, matrix: *real)
+extern "cairo_pattern_set_matrix" pattern_set_matrix(pattern: *Pattern, matrix: *const real)
 extern "cairo_pattern_get_matrix" pattern_get_matrix(pattern: *Pattern, matrix: *real)
 
 // ## Matrices — `cairo_matrix_t`
@@ -494,9 +494,9 @@ extern "cairo_matrix_translate" matrix_translate(m: *real, tx: real, ty: real)
 extern "cairo_matrix_scale" matrix_scale(m: *real, sx: real, sy: real)
 extern "cairo_matrix_rotate" matrix_rotate(m: *real, radians: real)
 extern "cairo_matrix_invert" matrix_invert(m: *real) -> int
-extern "cairo_matrix_multiply" matrix_multiply(result: *real, a: *real, b: *real)
-extern "cairo_matrix_transform_distance" matrix_transform_distance(m: *real, dx: *real, dy: *real)
-extern "cairo_matrix_transform_point" matrix_transform_point(m: *real, x: *real, y: *real)
+extern "cairo_matrix_multiply" matrix_multiply(result: *real, a: *const real, b: *const real)
+extern "cairo_matrix_transform_distance" matrix_transform_distance(m: *const real, dx: *real, dy: *real)
+extern "cairo_matrix_transform_point" matrix_transform_point(m: *const real, x: *real, y: *real)
 
 // ## The library itself
 

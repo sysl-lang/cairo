@@ -16,7 +16,7 @@ module sh.sysl.cairo
 import sh.sysl.cairo.c
 import sysl.buf.{Buf, buf}
 import sysl.text.{cstring, from_cstring}
-import sysl.slices.as_ptr
+import sysl.slices.{as_ptr, as_mut_ptr}
 import sysl.raw.ptr_cast
 
 // Where drawing lands. Made by one of the constructors below.
@@ -152,7 +152,7 @@ end png_write
 
 // Where a PNG being decoded from memory has got to.
 struct PngSource
-    data: *u8
+    data: *const u8
     len: usize
     pos: usize
 
@@ -182,7 +182,7 @@ image_surface(format: Format, width: int, height: int) -> &Surface =
 // not free them, so the buffer must outlive it. `Format.stride_for_width` says how long a row must
 // be.
 image_surface_for_data(pixels: []u8, format: Format, width: int, height: int, stride: int) -> &Surface =
-    Surface(c.image_surface_create_for_data(as_ptr(pixels), format.code(), width, height, stride))
+    Surface(c.image_surface_create_for_data(as_mut_ptr(pixels), format.code(), width, height, stride))
 
 // Read a PNG file into a new image surface.
 png_surface(filename: string) -> &Surface

@@ -444,7 +444,7 @@ impl Drop for Context
 // A NUL-terminated copy of `s` in storage the caller owns, and a pointer C can take. A string is not
 // NUL-terminated, so cairo cannot be handed its bytes directly. Cut to fit, backing up over any
 // UTF-8 continuation byte so a character is dropped whole rather than split.
-private terminate(s: string, into: []u8) -> *u8
+private terminate(s: string, into: []u8) -> *const u8
     assert(into.len > 0, "the scratch buffer has no room for even the terminator")
 
     var n = if s.len < into.len - 1 then s.len else into.len - 1
